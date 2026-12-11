@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0B0B14",
-  "theme_color": "#0B0B14",
+  "background_color": "#0F0C08",
+  "theme_color": "#0F0C08",
   "categories": ["events", "shopping", "lifestyle"],
   "icons": [
     { "src": "icons/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },

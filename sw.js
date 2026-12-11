@@ -1,5 +1,5 @@
-/* TASHRIFAT — Service Worker (نسخهٔ پیش‌نمایش) */
-const CACHE = 'tashrifat-v1';
+/* TASHRIFAT — Service Worker (نسخهٔ برند رسمی) */
+const CACHE = 'tashrifat-v2';
 const ASSETS = [
   './',
   './index.html',

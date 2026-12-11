@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="theme-color" content="#0B0B14"/>
+<meta name="theme-color" content="#0F0C08"/>
 <meta name="description" content="تشریفات — پلتفرم هوشمند مدیریت مراسم و رویدادها"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
@@ -12,59 +12,64 @@
 <link rel="icon" href="icons/logo.svg" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="icons/logo.svg"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap"/>
 <style>
 /* ============================================================
-   TASHRIFAT — Design Tokens (نسخهٔ برند موقت)
-   تا رسیدن لوگو و پالت رسمی برند، فقط همین متغیرها عوض می‌شوند
-   و کل رابط کاربری به‌صورت خودکار رنگ عوض می‌کند.
+   TASHRIFAT — Design Tokens (پالت رسمی برند)
+   پالت برند: سفید مرواریدی #FFFFFF • کرم عاجی #F9F5EE •
+   بژ شامپاینی #EDE0CE • وژن #D8C4B0 • طلایی سلطنتی #D4AF37
+   هر تغییر برند آینده فقط از همین متغیرها عبور می‌کند.
 ============================================================ */
 :root{
-  --bg:#0B0B14; --bg-soft:#12121F;
-  --surface:rgba(255,255,255,.06); --surface-2:rgba(255,255,255,.10);
-  --stroke:rgba(255,255,255,.13);
-  --text:#F4F2FF; --muted:#A29EC2;
-  --primary:#7C5CFF; --primary-2:#5A3EE8;
-  --gold:#FFC24D; --gold-2:#FFE29A;
+  --bg:#0F0C08; --bg-soft:#191310;
+  --surface:rgba(249,245,238,.055); --surface-2:rgba(249,245,238,.10);
+  --stroke:rgba(216,196,176,.17);
+  --text:#F9F5EE; --muted:#C9B596;
+  --primary:#D4AF37; --primary-2:#A8842A;
+  --gold:#D4AF37; --gold-2:#F1E3BC;
   --radius:20px;
-  --shadow-glow:0 18px 50px rgba(124,92,255,.28);
+  --shadow-glow:0 18px 50px rgba(212,175,55,.22);
   --font:'Vazirmatn',Vazir,Tahoma,'Segoe UI',sans-serif;
+  --font-display:'Cinzel','Vazirmatn',serif;
 }
 html[data-theme="light"]{
-  --bg:#F6F5FF; --bg-soft:#FFFFFF;
-  --surface:rgba(20,16,60,.05); --surface-2:rgba(20,16,60,.09);
-  --stroke:rgba(30,25,80,.15);
-  --text:#1D1A38; --muted:#6A6690;
-  --shadow-glow:0 14px 40px rgba(90,62,232,.18);
+  --bg:#F9F5EE; --bg-soft:#FFFFFF;
+  --surface:rgba(122,94,40,.05); --surface-2:rgba(122,94,40,.09);
+  --stroke:rgba(122,94,40,.20);
+  --text:#2C2313; --muted:#7D6B4C;
+  --gold:#9A781F; --gold-2:#7A5E17;
+  --shadow-glow:0 14px 40px rgba(168,132,42,.20);
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .3s}
 body::before{content:'';position:fixed;inset:0;background:
-  radial-gradient(60% 40% at 85% -10%, rgba(124,92,255,.35), transparent 60%),
-  radial-gradient(50% 35% at 0% 10%, rgba(255,194,77,.14), transparent 60%),
-  radial-gradient(70% 50% at 50% 110%, rgba(90,62,232,.30), transparent 60%);
+  radial-gradient(60% 40% at 85% -10%, rgba(212,175,55,.22), transparent 60%),
+  radial-gradient(50% 35% at 0% 10%, rgba(237,224,206,.10), transparent 60%),
+  radial-gradient(70% 50% at 50% 110%, rgba(168,132,42,.20), transparent 60%);
   pointer-events:none;z-index:0}
 #app{position:relative;z-index:1;max-width:520px;margin:0 auto;min-height:100%}
 
 /* اسپلش */
 #splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-content:center;text-align:center;gap:10px;transition:opacity .5s}
-#splash img{width:96px;height:96px;border-radius:26px;box-shadow:var(--shadow-glow);margin:0 auto}
-#splash .s-name{font-size:26px;font-weight:800}
-#splash .s-sub{color:var(--muted);font-size:12px}
+#splash img{width:104px;height:104px;border-radius:28px;box-shadow:var(--shadow-glow);margin:0 auto}
+#splash .s-name{font-size:30px;font-weight:800;color:var(--gold)}
+#splash .s-en{font-family:var(--font-display);letter-spacing:.42em;text-indent:.42em;font-size:12px;color:var(--muted)}
+#splash .s-tag{color:var(--gold-2);font-size:12.5px;margin-top:2px}
 #splash.hide{opacity:0;pointer-events:none}
 
 /* بنر نصب */
-#install{position:fixed;top:12px;left:12px;right:12px;max-width:496px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(124,92,255,.95),rgba(90,62,232,.95));color:#fff;font-size:12.5px;z-index:60;box-shadow:var(--shadow-glow)}
+#install{position:fixed;top:12px;left:12px;right:12px;max-width:496px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(212,175,55,.96),rgba(168,132,42,.96));color:#201806;font-size:12.5px;font-weight:600;z-index:60;box-shadow:var(--shadow-glow)}
 #install[hidden]{display:none}
-#install button{margin-inline-start:auto;background:var(--gold);color:#202020;border:none;padding:8px 16px;border-radius:10px;font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer}
-#install .x{margin-inline-start:0;background:none;border:none;color:#fff;font-size:18px;cursor:pointer;padding:0 4px}
+#install button{margin-inline-start:auto;background:#201806;color:#F1E3BC;border:none;padding:8px 16px;border-radius:10px;font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer}
+#install .x{margin-inline-start:0;background:none;border:none;color:#201806;font-size:18px;cursor:pointer;padding:0 4px}
 
 /* هدر */
 header.app-top{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 6px}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{width:42px;height:42px;border-radius:13px;box-shadow:var(--shadow-glow)}
-.brand h1{font-size:19px;font-weight:800}
-.brand small{display:block;color:var(--muted);font-size:10.5px;font-weight:400}
+.brand h1{font-size:19px;font-weight:800;color:var(--gold)}
+.brand small{display:block;font-family:var(--font-display);color:var(--muted);font-size:8.5px;font-weight:600;letter-spacing:.14em}
 .icon-btn{width:40px;height:40px;border-radius:13px;border:1px solid var(--stroke);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer}
 .icon-btn svg{width:20px;height:20px}
 
@@ -82,24 +87,24 @@ header.app-top{display:flex;align-items:center;justify-content:space-between;pad
 .hero h2{font-size:21px;font-weight:800}
 .hero .date{color:var(--gold-2);font-size:12.5px;margin-top:6px}
 .orb{position:absolute;border-radius:50%;filter:blur(34px);opacity:.65;animation:float 7s ease-in-out infinite;pointer-events:none}
-.orb.a{width:130px;height:130px;background:#7C5CFF;top:-50px;left:-40px}
-.orb.b{width:90px;height:90px;background:#FFC24D;bottom:-45px;right:-25px;animation-delay:1.5s}
+.orb.a{width:130px;height:130px;background:#D4AF37;top:-50px;left:-40px}
+.orb.b{width:90px;height:90px;background:#EDE0CE;bottom:-45px;right:-25px;animation-delay:1.5s}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 
 /* جستجو */
 .search{display:flex;gap:8px;margin-top:14px}
 .search input{flex:1;min-width:0;padding:13px 16px;border-radius:16px;border:1px solid var(--stroke);background:var(--surface);color:var(--text);font-family:inherit;font-size:13.5px;outline:none}
 .search input:focus{border-color:var(--primary)}
-.search button{padding:0 18px;border-radius:16px;border:none;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-glow);white-space:nowrap}
+.search button{padding:0 18px;border-radius:16px;border:none;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#201806;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-glow);white-space:nowrap}
 .search select{width:118px;padding:12px 10px;border-radius:16px;border:1px solid var(--stroke);background:var(--surface);color:var(--text);font-family:inherit;font-size:12.5px;outline:none}
 
 /* چیپ‌ها */
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex-shrink:0;padding:9px 15px;border-radius:999px;border:1px solid var(--stroke);background:var(--surface);color:var(--muted);font-size:12.5px;cursor:pointer;transition:.2s;font-family:inherit}
-.chip.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-color:transparent;box-shadow:var(--shadow-glow)}
+.chip.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#201806;border-color:transparent;box-shadow:var(--shadow-glow);font-weight:700}
 
-.demo-banner{margin:12px 0 4px;padding:9px 12px;border-radius:12px;background:rgba(255,194,77,.10);border:1px dashed rgba(255,194,77,.40);color:var(--gold-2);font-size:11px;text-align:center;line-height:1.8}
+.demo-banner{margin:12px 0 4px;padding:9px 12px;border-radius:12px;background:rgba(212,175,55,.10);border:1px dashed rgba(212,175,55,.40);color:var(--gold-2);font-size:11px;text-align:center;line-height:1.8}
 
 /* کارت فروشنده */
 .sec-title{display:flex;align-items:center;justify-content:space-between;margin:20px 4px 10px}
@@ -123,10 +128,10 @@ header.app-top{display:flex;align-items:center;justify-content:space-between;pad
 .mini-btn:hover{border-color:var(--primary)}
 
 /* کارت دستیار */
-.ai-card{margin-top:22px;padding:20px;border-radius:24px;background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(255,194,77,.10));border:1px solid rgba(124,92,255,.40);position:relative;overflow:hidden}
+.ai-card{margin-top:22px;padding:20px;border-radius:24px;background:linear-gradient(135deg,rgba(212,175,55,.20),rgba(237,224,206,.07));border:1px solid rgba(212,175,55,.45);position:relative;overflow:hidden}
 .ai-card h3{font-size:16px;font-weight:800}
 .ai-card p{color:var(--muted);font-size:12.5px;margin:8px 0 14px;line-height:1.9}
-.ai-card button{padding:11px 22px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--gold),#F0A828);color:#202020;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 10px 30px rgba(255,194,77,.30)}
+.ai-card button{padding:11px 22px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--gold),var(--primary-2));color:#201806;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 10px 30px rgba(212,175,55,.30)}
 
 /* کارت رویداد کوچک */
 .event-mini{margin-top:4px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-size:13px}
@@ -139,14 +144,14 @@ header.app-top{display:flex;align-items:center;justify-content:space-between;pad
 #chat-msgs{max-height:50vh;min-height:200px;overflow-y:auto;padding:4px;scrollbar-width:thin}
 .msg{max-width:85%;padding:12px 14px;border-radius:16px;font-size:13px;line-height:2;margin-bottom:10px;white-space:pre-wrap}
 .msg.bot{background:var(--surface-2);border:1px solid var(--stroke);border-start-start-radius:4px}
-.msg.user{background:linear-gradient(135deg,var(--primary),var(--primary-2));margin-inline-start:auto;border-start-end-radius:4px}
-.tag-demo{display:inline-block;font-size:10px;color:var(--gold);border:1px dashed rgba(255,194,77,.5);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.msg.user{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#201806;margin-inline-start:auto;border-start-end-radius:4px}
+.tag-demo{display:inline-block;font-size:10px;color:var(--gold);border:1px dashed rgba(212,175,55,.5);border-radius:999px;padding:3px 10px;margin-bottom:10px}
 .quick{display:flex;flex-wrap:wrap;gap:8px}
 .quick button{font-size:11px;padding:8px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--stroke);color:var(--text);cursor:pointer;font-family:inherit}
 .quick button:hover{border-color:var(--primary)}
 .chat-input{display:flex;gap:8px}
 .chat-input input{flex:1;min-width:0;padding:12px 14px;border-radius:14px;border:1px solid var(--stroke);background:var(--surface);color:var(--text);font-family:inherit;font-size:13px;outline:none}
-.chat-input button{padding:0 18px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-family:inherit;font-weight:700;cursor:pointer}
+.chat-input button{padding:0 18px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#201806;font-family:inherit;font-weight:700;cursor:pointer}
 
 /* فرم رویداد */
 .field{margin-bottom:14px}
@@ -155,7 +160,7 @@ header.app-top{display:flex;align-items:center;justify-content:space-between;pad
 html[data-theme="light"] .field input,html[data-theme="light"] .field select{color-scheme:light}
 .hint{color:var(--gold-2);font-size:11.5px;margin-top:6px}
 .radio-row{display:flex;gap:8px}
-.cta{width:100%;padding:13px;border-radius:15px;border:none;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;box-shadow:var(--shadow-glow)}
+.cta{width:100%;padding:13px;border-radius:15px;border:none;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#201806;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;box-shadow:var(--shadow-glow)}
 .ghost{background:var(--surface);border:1px solid var(--stroke);color:var(--text);padding:13px;border-radius:15px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
 .ghost.sm{padding:7px 12px;font-size:11.5px;border-radius:10px}
 .row2{display:flex;gap:10px}
@@ -164,12 +169,12 @@ html[data-theme="light"] .field input,html[data-theme="light"] .field select{col
 .ev-head{display:flex;justify-content:space-between;align-items:center}
 .ev-head h3{font-size:17px;font-weight:800}
 .ev-meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:12.5px;margin-top:8px}
-.budget{margin:16px 0 4px;padding:14px;border-radius:14px;background:rgba(255,194,77,.08);border:1px solid rgba(255,194,77,.25);display:flex;flex-direction:column;gap:5px;font-size:12.5px}
+.budget{margin:16px 0 4px;padding:14px;border-radius:14px;background:rgba(212,175,55,.09);border:1px solid rgba(212,175,55,.28);display:flex;flex-direction:column;gap:5px;font-size:12.5px}
 .budget strong{font-size:17px;color:var(--gold)}
 .budget i{font-style:normal;color:var(--muted);font-size:10.5px;line-height:1.9}
 .sec-pad h4{margin:18px 0 10px;font-size:13.5px}
 .progress{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-bottom:6px}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--primary));transition:.3s}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--primary-2),var(--gold));transition:.3s}
 .check{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed var(--stroke);font-size:13px;cursor:pointer}
 .check:last-child{border-bottom:none}
 .check input{width:18px;height:18px;accent-color:var(--primary)}
@@ -184,7 +189,7 @@ html[data-theme="light"] .field input,html[data-theme="light"] .field select{col
 
 /* پروفایل */
 .profile-card{display:flex;align-items:center;gap:14px;padding:18px}
-.avatar{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:grid;place-items:center;font-size:20px;font-weight:800;color:#fff;box-shadow:var(--shadow-glow)}
+.avatar{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:grid;place-items:center;font-size:20px;font-weight:800;color:#201806;box-shadow:var(--shadow-glow)}
 .profile-card h3{font-size:15px}
 .profile-card span{color:var(--muted);font-size:11.5px}
 .set-card{margin-top:12px;padding:4px 16px}
@@ -193,18 +198,18 @@ html[data-theme="light"] .field input,html[data-theme="light"] .field select{col
 .set-row select{width:132px;padding:8px 10px;border-radius:10px;border:1px solid var(--stroke);background:var(--surface-2);color:var(--text);font-family:inherit;font-size:12.5px;outline:none}
 .set-row.disabled span:first-child{color:var(--muted)}
 .soon{color:var(--muted);font-size:10.5px;border:1px solid var(--stroke);padding:4px 10px;border-radius:999px}
-.ver{text-align:center;color:var(--muted);font-size:11px;margin:18px 0 6px}
+.ver{text-align:center;font-family:var(--font-display);color:var(--muted);font-size:10.5px;letter-spacing:.08em;margin:18px 0 6px}
 
 /* ناوبری پایین */
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:rgba(12,12,22,.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--stroke);z-index:50}
-html[data-theme="light"] .bottom-nav{background:rgba(255,255,255,.85)}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:rgba(19,15,9,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--stroke);z-index:50}
+html[data-theme="light"] .bottom-nav{background:rgba(255,251,244,.88)}
 .nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);background:none;border:none;font-family:inherit;font-size:10px;cursor:pointer;padding:6px 10px;border-radius:14px}
 .nav-btn svg{width:22px;height:22px}
 .nav-btn.active{color:var(--gold)}
 
 /* توست */
-#toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%) translateY(16px);background:#1C1A2E;border:1px solid var(--stroke);color:var(--text);padding:11px 18px;border-radius:14px;font-size:12.5px;opacity:0;transition:.3s;z-index:99;max-width:85%;text-align:center;pointer-events:none}
-html[data-theme="light"] #toast{background:#2A2647;color:#fff}
+#toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%) translateY(16px);background:#1F1911;border:1px solid rgba(212,175,55,.35);color:var(--text);padding:11px 18px;border-radius:14px;font-size:12.5px;opacity:0;transition:.3s;z-index:99;max-width:85%;text-align:center;pointer-events:none}
+html[data-theme="light"] #toast{background:#3A2F1B;color:#F9F5EE}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
@@ -213,7 +218,8 @@ html[data-theme="light"] #toast{background:#2A2647;color:#fff}
 <div id="splash">
   <img src="icons/logo.svg" alt="لوگوی تشریفات"/>
   <div class="s-name">تشریفات</div>
-  <div class="s-sub">TASHRIFAT — نسخهٔ پیش‌نمایش</div>
+  <div class="s-en">TASHRIFAT</div>
+  <div class="s-tag">هر مراسم، یک شاهکار</div>
 </div>
 
 <div id="install" hidden>
@@ -226,7 +232,7 @@ html[data-theme="light"] #toast{background:#2A2647;color:#fff}
   <header class="app-top">
     <div class="brand">
       <img src="icons/logo.svg" alt="لوگوی تشریفات"/>
-      <div><h1>تشریفات</h1><small>پلتفرم هوشمند مراسم و رویدادها</small></div>
+      <div><h1>تشریفات</h1><small>THE EVENT EXPERIENCE PLATFORM</small></div>
     </div>
     <button class="icon-btn" id="notif-btn" aria-label="اعلان‌ها">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
@@ -302,7 +308,7 @@ html[data-theme="light"] #toast{background:#2A2647;color:#fff}
     <h2 class="scr-title">پروفایل</h2>
     <div class="glass profile-card">
       <div class="avatar">م</div>
-      <div><h3>کاربر مهمان</h3><span>نسخهٔ پیش‌نمایش ۰٫۱</span></div>
+      <div><h3>کاربر مهمان</h3><span>نسخهٔ پیش‌نمایش ۰٫۲</span></div>
     </div>
     <div class="glass set-card">
       <div class="set-row"><span>شهر پیش‌فرض جستجو</span>
@@ -313,7 +319,7 @@ html[data-theme="light"] #toast{background:#2A2647;color:#fff}
       <div class="set-row disabled"><span>پنل فروشنده</span><span class="soon">به‌زودی</span></div>
       <div class="set-row disabled"><span>قرارداد و پرداخت</span><span class="soon">به‌زودی</span></div>
     </div>
-    <p class="ver">TASHRIFAT v0.1 — پیش‌نمایش رابط کاربری (PWA)</p>
+    <p class="ver">TASHRIFAT v0.2 — پیش‌نمایش رابط کاربری (PWA)</p>
   </section>
 </div>
 
@@ -394,15 +400,15 @@ function buildChips(el){
 /* کارت‌ها */
 function cardHTML(v){
   return '<div class="vcard glass"><h4>'+v.name+' <span class="badge-demo">نمایشی</span></h4>'+
-    '<div class="meta">'+v.cat+' • '+v.city+' • <span class="rate">★ '+faNum(v.rating)+'</span></div>'+
-    '<div class="price">از '+money(v.from)+' <i class="unit">'+v.unit+'</i></div>'+
-    '<div class="tags">'+v.tags.map(t=>'<i>'+t+'</i>').join('')+'</div>'+
+    '<div class="meta">'+v.cat+' • '+v.city+' • <span class="rate">★ '+faNum(v.rating)+'</span></div>'+ 
+    '<div class="price">از '+money(v.from)+' <i class="unit">'+v.unit+'</i></div>'+ 
+    '<div class="tags">'+v.tags.map(t=>'<i>'+t+'</i>').join('')+'</div>'+ 
     '<button class="mini-btn add-ev" data-n="'+v.name+'">افزودن به رویداد من</button></div>';
 }
 function rowHTML(v){
-  return '<div class="lcard glass"><div><h4>'+v.name+' <span class="badge-demo">نمایشی</span></h4>'+
-    '<div class="meta">'+v.cat+' • '+v.city+' • <span class="rate">★ '+faNum(v.rating)+'</span></div>'+
-    '<div class="price">از '+money(v.from)+' <i class="unit">'+v.unit+'</i></div></div>'+
+  return '<div class="lcard glass"><div><h4>'+v.name+' <span class="badge-demo">نمایشی</span></h4>'+ 
+    '<div class="meta">'+v.cat+' • '+v.city+' • <span class="rate">★ '+faNum(v.rating)+'</span></div>'+ 
+    '<div class="price">از '+money(v.from)+' <i class="unit">'+v.unit+'</i></div></div>'+ 
     '<button class="mini-btn add-ev" data-n="'+v.name+'">افزودن</button></div>';
 }
 function filtered(){
@@ -454,11 +460,11 @@ function renderEvent(){
     renderMini();return;
   }
   if(ev.form){
-    b.innerHTML='<div class="glass pad"><h3 class="box-title">ساخت رویداد</h3>'+
-      '<div class="field"><label>نوع مراسم</label><select id="ev-type"><option>عروسی</option><option>نامزدی</option><option>تولد</option><option>مراسم شرکتی</option><option>سایر</option></select></div>'+
-      '<div class="field"><label>تعداد مهمان‌ها</label><input id="ev-guests" type="number" min="10" max="2000" value="200"/></div>'+
-      '<div class="field"><label>تاریخ مراسم</label><input id="ev-date" type="date"/><div class="hint" id="ev-j"></div></div>'+
-      '<div class="field"><label>سطح بودجه</label><div class="radio-row" id="ev-level"><button class="chip active" data-l="eco">اقتصادی</button><button class="chip" data-l="std">استاندارد</button><button class="chip" data-l="lux">ویژه</button></div></div>'+
+    b.innerHTML='<div class="glass pad"><h3 class="box-title">ساخت رویداد</h3>'+ 
+      '<div class="field"><label>نوع مراسم</label><select id="ev-type"><option>عروسی</option><option>نامزدی</option><option>تولد</option><option>مراسم شرکتی</option><option>سایر</option></select></div>'+ 
+      '<div class="field"><label>تعداد مهمان‌ها</label><input id="ev-guests" type="number" min="10" max="2000" value="200"/></div>'+ 
+      '<div class="field"><label>تاریخ مراسم</label><input id="ev-date" type="date"/><div class="hint" id="ev-j"></div></div>'+ 
+      '<div class="field"><label>سطح بودجه</label><div class="radio-row" id="ev-level"><button class="chip active" data-l="eco">اقتصادی</button><button class="chip" data-l="std">استاندارد</button><button class="chip" data-l="lux">ویژه</button></div></div>'+ 
       '<div class="row2"><button class="cta" id="ev-save">ذخیرهٔ رویداد</button><button class="ghost" id="ev-cancel">انصراف</button></div></div>';
     let level='eco';
     $('#ev-date').oninput=e=>{$('#ev-j').textContent=e.target.value?('تاریخ نمایشی: '+jDate(new Date(e.target.value))):''};
@@ -475,7 +481,7 @@ function renderEvent(){
   const est=ev.guests*RATES[ev.level];
   const done=CHECKS.filter((c,i)=>ev.checks[i]).length;
   const pct=Math.round(done/CHECKS.length*100);
-  b.innerHTML='<div class="glass pad"><div class="ev-head"><h3>'+ev.type+'</h3><button class="ghost sm" id="ev-del">حذف رویداد</button></div>'+
+  b.innerHTML='<div class="glass pad"><div class="ev-head"><h3>'+ev.type+'</h3><button class="ghost sm" id="ev-del">حذف رویداد</button></div>'+ 
     '<div class="ev-meta"><span>'+jDate(new Date(ev.date))+'</span><span>'+faNum(ev.guests)+' مهمان</span><span>سطح: {L}</span></div>'.replace('{L}',{eco:'اقتصادی',std:'استاندارد',lux:'ویژه'}[ev.level])+ 
     '<div class="budget"><span>برآورد اولیهٔ بودجه</span><strong>'+money(est)+'</strong><i>بر پایهٔ نرخ نمایشی '+money(RATES[ev.level])+' برای هر مهمان؛ در نسخهٔ نهایی این عدد فقط بر اساس استعلام واقعی فروشنده‌ها محاسبه می‌شود.</i></div>'+ 
     '<div class="sec-pad"><h4>چک‌لیست آماده‌سازی — '+faNum(done)+' از '+faNum(CHECKS.length)+'</h4><div class="progress"><i style="width:'+pct+'%"></i></div>'+ 
@@ -491,7 +497,7 @@ function renderEvent(){
 /* پروفایل و تم */
 $('#set-city').value=load('tf_city','همه');
 $('#set-city').onchange=e=>{save('tf_city',e.target.value);state.cat='همه';state.q='';buildChips($('#home-chips'));buildChips($('#search-chips'));renderHome();renderResults();toast('شهر پیش‌فرض: '+e.target.value)};
-function applyTheme(t){document.documentElement.dataset.theme=t;save('tf_theme',t);document.querySelector('meta[name=theme-color]').setAttribute('content',t==='dark'?'#0B0B14':'#F6F5FF');$('#set-theme').textContent=t==='dark'?'تم روشن':'تم تیره'}
+function applyTheme(t){document.documentElement.dataset.theme=t;save('tf_theme',t);document.querySelector('meta[name=theme-color]').setAttribute('content',t==='dark'?'#0F0C08':'#F9F5EE');$('#set-theme').textContent=t==='dark'?'تم روشن':'تم تیره'}
 applyTheme(load('tf_theme','dark'));
 $('#set-theme').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 
