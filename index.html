@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0B0B14"/>
+<meta name="description" content="تشریفات — پلتفرم هوشمند مدیریت مراسم و رویدادها"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>تشریفات | TASHRIFAT</title>
+<link rel="manifest" href="manifest.json"/>
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="icons/logo.svg"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"/>
+<style>
+/* ============================================================
+   TASHRIFAT — Design Tokens (نسخهٔ برند موقت)
+   تا رسیدن لوگو و پالت رسمی برند، فقط همین متغیرها عوض می‌شوند
+   و کل رابط کاربری به‌صورت خودکار رنگ عوض می‌کند.
+============================================================ */
+:root{
+  --bg:#0B0B14; --bg-soft:#12121F;
+  --surface:rgba(255,255,255,.06); --surface-2:rgba(255,255,255,.10);
+  --stroke:rgba(255,255,255,.13);
+  --text:#F4F2FF; --muted:#A29EC2;
+  --primary:#7C5CFF; --primary-2:#5A3EE8;
+  --gold:#FFC24D; --gold-2:#FFE29A;
+  --radius:20px;
+  --shadow-glow:0 18px 50px rgba(124,92,255,.28);
+  --font:'Vazirmatn',Vazir,Tahoma,'Segoe UI',sans-serif;
+}
+html[data-theme="light"]{
+  --bg:#F6F5FF; --bg-soft:#FFFFFF;
+  --surface:rgba(20,16,60,.05); --surface-2:rgba(20,16,60,.09);
+  --stroke:rgba(30,25,80,.15);
+  --text:#1D1A38; --muted:#6A6690;
+  --shadow-glow:0 14px 40px rgba(90,62,232,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .3s}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(60% 40% at 85% -10%, rgba(124,92,255,.35), transparent 60%),
+  radial-gradient(50% 35% at 0% 10%, rgba(255,194,77,.14), transparent 60%),
+  radial-gradient(70% 50% at 50% 110%, rgba(90,62,232,.30), transparent 60%);
+  pointer-events:none;z-index:0}
+#app{position:relative;z-index:1;max-width:520px;margin:0 auto;min-height:100%}
+
+/* اسپلش */
+#splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-content:center;text-align:center;gap:10px;transition:opacity .5s}
+#splash img{width:96px;height:96px;border-radius:26px;box-shadow:var(--shadow-glow);margin:0 auto}
+#splash .s-name{font-size:26px;font-weight:800}
+#splash .s-sub{color:var(--muted);font-size:12px}
+#splash.hide{opacity:0;pointer-events:none}
+
+/* بنر نصب */
+#install{position:fixed;top:12px;left:12px;right:12px;max-width:496px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(124,92,255,.95),rgba(90,62,232,.95));color:#fff;font-size:12.5px;z-index:60;box-shadow:var(--shadow-glow)}
+#install[hidden]{display:none}
+#install button{margin-inline-start:auto;background:var(--gold);color:#202020;border:none;padding:8px 16px;border-radius:10px;font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer}
+#install .x{margin-inline-start:0;background:none;border:none;color:#fff;font-size:18px;cursor:pointer;padding:0 4px}
+
+/* هدر */
+header.app-top{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 6px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:42px;height:42px;border-radius:13px;box-shadow:var(--shadow-glow)}
+.brand h1{font-size:19px;font-weight:800}
+.brand small{display:block;color:var(--muted);font-size:10.5px;font-weight:400}
+.icon-btn{width:40px;height:40px;border-radius:13px;border:1px solid var(--stroke);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer}
+.icon-btn svg{width:20px;height:20px}
+
+/* صفحه‌ها */
+.screen{display:none;padding:14px 16px 120px}
+.screen.active{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.scr-title{font-size:20px;margin:8px 2px 14px;font-weight:800}
+
+.glass{background:var(--surface);border:1px solid var(--stroke);border-radius:var(--radius);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.pad{padding:16px}
+
+/* هیرو */
+.hero{margin-top:8px;padding:22px 20px;border-radius:24px;position:relative;overflow:hidden}
+.hero h2{font-size:21px;font-weight:800}
+.hero .date{color:var(--gold-2);font-size:12.5px;margin-top:6px}
+.orb{position:absolute;border-radius:50%;filter:blur(34px);opacity:.65;animation:float 7s ease-in-out infinite;pointer-events:none}
+.orb.a{width:130px;height:130px;background:#7C5CFF;top:-50px;left:-40px}
+.orb.b{width:90px;height:90px;background:#FFC24D;bottom:-45px;right:-25px;animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+/* جستجو */
+.search{display:flex;gap:8px;margin-top:14px}
+.search input{flex:1;min-width:0;padding:13px 16px;border-radius:16px;border:1px solid var(--stroke);background:var(--surface);color:var(--text);font-family:inherit;font-size:13.5px;outline:none}
+.search input:focus{border-color:var(--primary)}
+.search button{padding:0 18px;border-radius:16px;border:none;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-glow);white-space:nowrap}
+.search select{width:118px;padding:12px 10px;border-radius:16px;border:1px solid var(--stroke);background:var(--surface);color:var(--text);font-family:inherit;font-size:12.5px;outline:none}
+
+/* چیپ‌ها */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:9px 15px;border-radius:999px;border:1px solid var(--stroke);background:var(--surface);color:var(--muted);font-size:12.5px;cursor:pointer;transition:.2s;font-family:inherit}
+.chip.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-color:transparent;box-shadow:var(--shadow-glow)}
+
+.demo-banner{margin:12px 0 4px;padding:9px 12px;border-radius:12px;background:rgba(255,194,77,.10);border:1px dashed rgba(255,194,77,.40);color:var(--gold-2);font-size:11px;text-align:center;line-height:1.8}
+
+/* کارت فروشنده */
+.sec-title{display:flex;align-items:center;justify-content:space-between;margin:20px 4px 10px}
+.sec-title h3{font-size:16px;font-weight:800}
+.sec-title a{color:var(--gold);font-size:12px;cursor:pointer}
+.vrow{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.vrow::-webkit-scrollbar{display:none}
+.vcard{min-width:235px;padding:16px;border-radius:var(--radius);position:relative}
+.badge-demo{font-size:9.5px;color:var(--muted);border:1px solid var(--stroke);padding:2px 8px;border-radius:999px;vertical-align:middle}
+.vcard h4,.lcard h4{font-size:14.5px;margin-bottom:4px}
+.meta{color:var(--muted);font-size:11.5px}
+.rate{color:var(--gold)}
+.price{color:var(--gold);font-weight:800;font-size:13.5px;margin-top:6px}
+.unit{font-style:normal;font-weight:400;color:var(--muted);font-size:11px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.tags i{font-style:normal;font-size:10px;color:var(--muted);border:1px solid var(--stroke);padding:3px 8px;border-radius:999px}
+.lcard{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px;margin-bottom:10px}
+.lcard>div{flex:1;min-width:0}
+
+.mini-btn{background:var(--surface-2);border:1px solid var(--stroke);color:var(--text);padding:8px 14px;border-radius:11px;font-family:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.mini-btn:hover{border-color:var(--primary)}
+
+/* کارت دستیار */
+.ai-card{margin-top:22px;padding:20px;border-radius:24px;background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(255,194,77,.10));border:1px solid rgba(124,92,255,.40);position:relative;overflow:hidden}
+.ai-card h3{font-size:16px;font-weight:800}
+.ai-card p{color:var(--muted);font-size:12.5px;margin:8px 0 14px;line-height:1.9}
+.ai-card button{padding:11px 22px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--gold),#F0A828);color:#202020;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 10px 30px rgba(255,194,77,.30)}
+
+/* کارت رویداد کوچک */
+.event-mini{margin-top:4px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-size:13px}
+.event-mini .em-t{font-weight:800;font-size:13.5px}
+.event-mini .em-s{color:var(--muted);font-size:11.5px;margin-top:4px}
+.event-mini .em-a{color:var(--gold);font-size:12px;white-space:nowrap}
+
+/* چت */
+.chat-box{padding:16px;display:flex;flex-direction:column;gap:10px}
+#chat-msgs{max-height:50vh;min-height:200px;overflow-y:auto;padding:4px;scrollbar-width:thin}
+.msg{max-width:85%;padding:12px 14px;border-radius:16px;font-size:13px;line-height:2;margin-bottom:10px;white-space:pre-wrap}
+.msg.bot{background:var(--surface-2);border:1px solid var(--stroke);border-start-start-radius:4px}
+.msg.user{background:linear-gradient(135deg,var(--primary),var(--primary-2));margin-inline-start:auto;border-start-end-radius:4px}
+.tag-demo{display:inline-block;font-size:10px;color:var(--gold);border:1px dashed rgba(255,194,77,.5);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick button{font-size:11px;padding:8px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--stroke);color:var(--text);cursor:pointer;font-family:inherit}
+.quick button:hover{border-color:var(--primary)}
+.chat-input{display:flex;gap:8px}
+.chat-input input{flex:1;min-width:0;padding:12px 14px;border-radius:14px;border:1px solid var(--stroke);background:var(--surface);color:var(--text);font-family:inherit;font-size:13px;outline:none}
+.chat-input button{padding:0 18px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-family:inherit;font-weight:700;cursor:pointer}
+
+/* فرم رویداد */
+.field{margin-bottom:14px}
+.field label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}
+.field select,.field input{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--stroke);background:var(--surface-2);color:var(--text);font-family:inherit;font-size:13.5px;outline:none;color-scheme:dark}
+html[data-theme="light"] .field input,html[data-theme="light"] .field select{color-scheme:light}
+.hint{color:var(--gold-2);font-size:11.5px;margin-top:6px}
+.radio-row{display:flex;gap:8px}
+.cta{width:100%;padding:13px;border-radius:15px;border:none;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;box-shadow:var(--shadow-glow)}
+.ghost{background:var(--surface);border:1px solid var(--stroke);color:var(--text);padding:13px;border-radius:15px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.ghost.sm{padding:7px 12px;font-size:11.5px;border-radius:10px}
+.row2{display:flex;gap:10px}
+.box-title{font-size:15px;font-weight:800;margin-bottom:14px}
+
+.ev-head{display:flex;justify-content:space-between;align-items:center}
+.ev-head h3{font-size:17px;font-weight:800}
+.ev-meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:12.5px;margin-top:8px}
+.budget{margin:16px 0 4px;padding:14px;border-radius:14px;background:rgba(255,194,77,.08);border:1px solid rgba(255,194,77,.25);display:flex;flex-direction:column;gap:5px;font-size:12.5px}
+.budget strong{font-size:17px;color:var(--gold)}
+.budget i{font-style:normal;color:var(--muted);font-size:10.5px;line-height:1.9}
+.sec-pad h4{margin:18px 0 10px;font-size:13.5px}
+.progress{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-bottom:6px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--primary));transition:.3s}
+.check{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed var(--stroke);font-size:13px;cursor:pointer}
+.check:last-child{border-bottom:none}
+.check input{width:18px;height:18px;accent-color:var(--primary)}
+
+/* خالی */
+.empty{text-align:center;padding:44px 22px;color:var(--muted)}
+.empty p{color:var(--text);font-size:15px;font-weight:700;margin-top:12px}
+.empty span{display:block;font-size:12px;line-height:2;margin-top:6px}
+.empty .cta{margin-top:18px}
+.empty-ic svg{width:54px;height:54px;opacity:.35}
+.empty.small{padding:22px;font-size:12px}
+
+/* پروفایل */
+.profile-card{display:flex;align-items:center;gap:14px;padding:18px}
+.avatar{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:grid;place-items:center;font-size:20px;font-weight:800;color:#fff;box-shadow:var(--shadow-glow)}
+.profile-card h3{font-size:15px}
+.profile-card span{color:var(--muted);font-size:11.5px}
+.set-card{margin-top:12px;padding:4px 16px}
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px dashed var(--stroke);font-size:13.5px}
+.set-row:last-child{border-bottom:none}
+.set-row select{width:132px;padding:8px 10px;border-radius:10px;border:1px solid var(--stroke);background:var(--surface-2);color:var(--text);font-family:inherit;font-size:12.5px;outline:none}
+.set-row.disabled span:first-child{color:var(--muted)}
+.soon{color:var(--muted);font-size:10.5px;border:1px solid var(--stroke);padding:4px 10px;border-radius:999px}
+.ver{text-align:center;color:var(--muted);font-size:11px;margin:18px 0 6px}
+
+/* ناوبری پایین */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:rgba(12,12,22,.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--stroke);z-index:50}
+html[data-theme="light"] .bottom-nav{background:rgba(255,255,255,.85)}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);background:none;border:none;font-family:inherit;font-size:10px;cursor:pointer;padding:6px 10px;border-radius:14px}
+.nav-btn svg{width:22px;height:22px}
+.nav-btn.active{color:var(--gold)}
+
+/* توست */
+#toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%) translateY(16px);background:#1C1A2E;border:1px solid var(--stroke);color:var(--text);padding:11px 18px;border-radius:14px;font-size:12.5px;opacity:0;transition:.3s;z-index:99;max-width:85%;text-align:center;pointer-events:none}
+html[data-theme="light"] #toast{background:#2A2647;color:#fff}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <img src="icons/logo.svg" alt="لوگوی تشریفات"/>
+  <div class="s-name">تشریفات</div>
+  <div class="s-sub">TASHRIFAT — نسخهٔ پیش‌نمایش</div>
+</div>
+
+<div id="install" hidden>
+  <span>اپلیکیشن تشریفات را روی گوشی خودت نصب کن</span>
+  <button id="install-ok">نصب</button>
+  <button class="x" id="install-x" aria-label="بستن">×</button>
+</div>
+
+<div id="app">
+  <header class="app-top">
+    <div class="brand">
+      <img src="icons/logo.svg" alt="لوگوی تشریفات"/>
+      <div><h1>تشریفات</h1><small>پلتفرم هوشمند مراسم و رویدادها</small></div>
+    </div>
+    <button class="icon-btn" id="notif-btn" aria-label="اعلان‌ها">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+    </button>
+  </header>
+
+  <!-- خانه -->
+  <section id="screen-home" class="screen active">
+    <div class="hero glass">
+      <div class="orb a"></div><div class="orb b"></div>
+      <h2>سلام، خوش آمدی</h2>
+      <div class="date" id="today-date"></div>
+      <div class="search">
+        <input id="home-q" type="search" placeholder="جستجوی تالار، آتلیه، کترینگ، دکور و …"/>
+        <button id="home-go">جستجو</button>
+      </div>
+    </div>
+    <div class="chips" id="home-chips"></div>
+    <div class="demo-banner">این یک نسخهٔ پیش‌نمایش است؛ داده‌های نمایشی‌اند و به هیچ اطلاعات واقعی متصل نیستند.</div>
+    <div class="sec-title"><h3>انتخاب هوشمند برای شما</h3><a data-go="search">مشاهدهٔ همه</a></div>
+    <div class="vrow" id="home-cards"></div>
+    <div class="ai-card">
+      <h3>دستیار هوشمند تشریفات</h3>
+      <p>برنامه‌ریزی مراسم، مقایسهٔ گزینه‌ها و کنترل بودجه — همه با یک گفت‌وگو، با حافظهٔ رویداد تو.</p>
+      <button data-go="assistant">شروع گفت‌وگو</button>
+    </div>
+    <div class="sec-title"><h3>رویداد من</h3><a data-go="event">مدیریت</a></div>
+    <div class="event-mini glass" data-go="event" id="event-mini"></div>
+  </section>
+
+  <!-- جستجو -->
+  <section id="screen-search" class="screen">
+    <h2 class="scr-title">جستجوی خدمات</h2>
+    <div class="search">
+      <input id="search-q" type="search" placeholder="نام خدمت یا دسته‌بندی…"/>
+      <select id="search-sort" aria-label="مرتب‌سازی">
+        <option value="smart">پیشنهاد هوشمند</option>
+        <option value="cheap">ارزان‌ترین</option>
+        <option value="rate">بالاترین امتیاز</option>
+      </select>
+    </div>
+    <div class="chips" id="search-chips"></div>
+    <div id="search-results"></div>
+    <div id="search-empty" class="empty" hidden>
+      <div class="empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg></div>
+      <p>نتیجه‌ای پیدا نشد</p>
+      <span>عبارت دیگری را امتحان کن یا دسته‌بندی را عوض کن.<br/>در نسخهٔ نمایشی فقط شهر تهران پوشش داده شده است.</span>
+    </div>
+  </section>
+
+  <!-- دستیار -->
+  <section id="screen-assistant" class="screen">
+    <h2 class="scr-title">دستیار هوشمند</h2>
+    <span class="tag-demo">نسخهٔ نمایشی — بدون اتصال به دادهٔ واقعی</span>
+    <div class="glass chat-box">
+      <div id="chat-msgs"></div>
+      <div class="quick" id="chat-quick"></div>
+      <div class="chat-input">
+        <input id="chat-text" type="text" placeholder="سؤالت را بنویس…"/>
+        <button id="chat-send">ارسال</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- رویداد من -->
+  <section id="screen-event" class="screen">
+    <h2 class="scr-title">رویداد من</h2>
+    <div id="event-body"></div>
+  </section>
+
+  <!-- پروفایل -->
+  <section id="screen-profile" class="screen">
+    <h2 class="scr-title">پروفایل</h2>
+    <div class="glass profile-card">
+      <div class="avatar">م</div>
+      <div><h3>کاربر مهمان</h3><span>نسخهٔ پیش‌نمایش ۰٫۱</span></div>
+    </div>
+    <div class="glass set-card">
+      <div class="set-row"><span>شهر پیش‌فرض جستجو</span>
+        <select id="set-city"><option value="همه">همهٔ شهرها</option><option value="تهران">تهران</option><option value="مشهد">مشهد</option><option value="اصفهان">اصفهان</option><option value="شیراز">شیراز</option></select>
+      </div>
+      <div class="set-row"><span>حالت نمایش</span><button id="set-theme" class="mini-btn">تم روشن</button></div>
+      <div class="set-row"><span>نصب اپلیکیشن</span><button id="set-install" class="mini-btn">نصب روی گوشی</button></div>
+      <div class="set-row disabled"><span>پنل فروشنده</span><span class="soon">به‌زودی</span></div>
+      <div class="set-row disabled"><span>قرارداد و پرداخت</span><span class="soon">به‌زودی</span></div>
+    </div>
+    <p class="ver">TASHRIFAT v0.1 — پیش‌نمایش رابط کاربری (PWA)</p>
+  </section>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-go="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/></svg>
+    خانه
+  </button>
+  <button class="nav-btn" data-go="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+    جستجو
+  </button>
+  <button class="nav-btn" data-go="assistant">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"/></svg>
+    دستیار
+  </button>
+  <button class="nav-btn" data-go="event">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M8 3v5"/><path d="M16 3v5"/></svg>
+    رویداد من
+  </button>
+  <button class="nav-btn" data-go="profile">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+    پروفایل
+  </button>
+</nav>
+
+<div id="toast"></div>
+
+<script>
+/* ابزارها */
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const faNum=n=>Number(n).toLocaleString('fa-IR');
+const money=n=>faNum(n)+' تومان';
+const jDate=d=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
+const load=(k,def)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let toastT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2600)}
+
+/* دادهٔ نمایشی — به هیچ اطلاعات واقعی متصل نیست */
+const CATS=['همه','تالار','عکاسی','کترینگ','دکور','موسیقی','ماشین عروس'];
+const VENDORS=[
+ {name:'تالار مجلل آریانا',cat:'تالار',city:'تهران',from:4500000,unit:'هر میز',rating:4.8,tags:['ظرفیت ۴۰۰ نفر','پارکینگ']},
+ {name:'تالار یاس شهرک',cat:'تالار',city:'تهران',from:3800000,unit:'هر میز',rating:4.5,tags:['ظرفیت ۲۵۰ نفر','باغ']},
+ {name:'آتلیه رؤیا',cat:'عکاسی',city:'تهران',from:12000000,unit:'هر پکیج',rating:4.6,tags:['عروس','پرتره']},
+ {name:'استودیو نور',cat:'عکاسی',city:'تهران',from:9000000,unit:'هر پکیج',rating:4.4,tags:['فیلم‌برداری','استودیو']},
+ {name:'کترینگ سپهر',cat:'کترینگ',city:'تهران',from:850000,unit:'هر نفر',rating:4.7,tags:['فرنگی','سنتی']},
+ {name:'گل و دکور ماه',cat:'دکور',city:'تهران',from:6000000,unit:'هر مراسم',rating:4.5,tags:['گل طبیعی','استیج']},
+ {name:'گروه موسیقی آوا',cat:'موسیقی',city:'تهران',from:15000000,unit:'هر شب',rating:4.9,tags:['زنده','سنتی و پاپ']},
+ {name:'سرویس ماشین عروس رزرو',cat:'ماشین عروس',city:'تهران',from:5000000,unit:'هر روز',rating:4.3,tags:['کلاسیک','تزئین‌شده']}
+];
+const CHECKS=['رزرو تالار و سالن','عکاسی و فیلم‌برداری','کترینگ و پذیرایی','دکور و گل‌آرایی','دعوت‌نامه و کارت','موسیقی و مجری'];
+const RATES={eco:1500000,std:2500000,lux:4000000}; /* نرخ نمایشی برای هر مهمان */
+
+let state={cat:'همه',q:''};
+let ev=load('tf_event',null);
+let shortlist=load('tf_short',[]);
+
+/* ناوبری */
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g){go(g.dataset.go)}
+});
+function go(name){
+  $$('.screen').forEach(x=>x.classList.remove('active'));
+  $('#screen-'+name).classList.add('active');
+  $$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.go===name));
+  window.scrollTo({top:0});
+  if(name==='event')renderEvent();
+  if(name==='search')renderResults();
+}
+
+/* چیپ دسته‌بندی */
+function buildChips(el){
+  el.innerHTML=CATS.map(c=>'<button class="chip'+(state.cat===c?' active':'')+'" data-c="'+c+'">'+c+'</button>').join('');
+  el.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{state.cat=ch.dataset.c;buildChips($('#home-chips'));buildChips($('#search-chips'));renderResults();renderHome();});
+}
+
+/* کارت‌ها */
+function cardHTML(v){
+  return '<div class="vcard glass"><h4>'+v.name+' <span class="badge-demo">نمایشی</span></h4>'+
+    '<div class="meta">'+v.cat+' • '+v.city+' • <span class="rate">★ '+faNum(v.rating)+'</span></div>'+
+    '<div class="price">از '+money(v.from)+' <i class="unit">'+v.unit+'</i></div>'+
+    '<div class="tags">'+v.tags.map(t=>'<i>'+t+'</i>').join('')+'</div>'+
+    '<button class="mini-btn add-ev" data-n="'+v.name+'">افزودن به رویداد من</button></div>';
+}
+function rowHTML(v){
+  return '<div class="lcard glass"><div><h4>'+v.name+' <span class="badge-demo">نمایشی</span></h4>'+
+    '<div class="meta">'+v.cat+' • '+v.city+' • <span class="rate">★ '+faNum(v.rating)+'</span></div>'+
+    '<div class="price">از '+money(v.from)+' <i class="unit">'+v.unit+'</i></div></div>'+
+    '<button class="mini-btn add-ev" data-n="'+v.name+'">افزودن</button></div>';
+}
+function filtered(){
+  const city=$('#set-city').value;
+  let list=VENDORS.filter(v=>(state.cat==='همه'||v.cat===state.cat)&&(!state.q||v.name.includes(state.q)||v.cat.includes(state.q))&&(city==='همه'||v.city===city));
+  const s=$('#search-sort')?$('#search-sort').value:'smart';
+  if(s==='cheap')list=[...list].sort((a,b)=>a.from-b.from);
+  if(s==='rate')list=[...list].sort((a,b)=>b.rating-a.rating);
+  return list;
+}
+function renderHome(){$('#home-cards').innerHTML=filtered().map(cardHTML).join('')||'<div class="empty small">موردی برای نمایش نیست.</div>'}
+function renderResults(){
+  const list=filtered();
+  $('#search-results').innerHTML=list.map(rowHTML).join('');
+  $('#search-empty').hidden=list.length>0;
+}
+
+/* افزودن به رویداد */
+document.addEventListener('click',e=>{
+  const add=e.target.closest('.add-ev');
+  if(add){const n=add.dataset.n;if(!shortlist.includes(n)){shortlist.push(n);save('tf_short',shortlist);toast('به رویداد من اضافه شد');if(ev)renderEvent();}else toast('قبلاً اضافه شده است')}
+  const rm=e.target.closest('.short-rm');
+  if(rm){shortlist=shortlist.filter(x=>x!==rm.dataset.n);save('tf_short',shortlist);renderEvent()}
+});
+
+/* دستیار هوشمند (نمایشی) */
+function botReply(t){
+  if(/تالار|سالن/.test(t))return 'برای انتخاب تالار سه عامل تعیین‌کننده است: ظرفیت دقیق مهمان‌ها، موقعیت مکانی و بودجهٔ هر میز.\n\nدر نسخهٔ نهایی، دستیار هوشمند با بررسی تالارهای واقعی شهر شما و گرفتن استعلام قیمت، گزینه‌ها را کنار هم می‌گذارد و دلیل هر پیشنهاد را شفاف توضیح می‌دهد. هیچ پیشنهادی بدون دادهٔ واقعی ساخته نمی‌شود.';
+  if(/عروسی|نامزدی/.test(t))return 'برای برنامه‌ریزی مراسم، ترتیب درست این است: ابتدا تاریخ، تعداد مهمان‌ها و سقف بودجه قطعی می‌شود؛ بعد تالار، کترینگ، عکاسی و دکور به‌ترتیب قفل می‌شوند.\n\nدر نسخهٔ نهایی «برنامه‌ریز هوشمند رویداد» همین ترتیب را خودکار برای تو مدیریت می‌کند.';
+  if(/بودجه|هزینه|قیمت|تومان/.test(t))return 'هر عددی که در این نسخهٔ نمایشی می‌بینی برآورد است و به هیچ قیمت واقعی متصل نیست.\n\nدر نسخهٔ نهایی، بودجه‌یاب هوشمند فقط بر اساس استعلام‌های واقعی فروشنده‌ها عدد می‌دهد و هیچ قیمتی از خودش نمی‌سازد.';
+  if(/کترینگ|غذا|پذیرایی/.test(t))return 'انتخاب کترینگ به سبک پذیرایی (فرنگی یا سنتی)، تعداد مهمان‌ها و محدودیت‌های غذایی بستگی دارد. در نسخهٔ نهایی این گزینه‌ها با منوی واقعی کترینگ‌ها مقایسه می‌شوند.';
+  if(/پکیج|بسته|اقتصادی/.test(t))return 'پکیج اقتصادی، استاندارد و ویژه در سطوح کیفیت خدمات و جزئیات اجرا تفاوت دارند. در نسخهٔ نهایی، مقایسهٔ سه سطح بر اساس پیشنهادهای واقعی فروشنده‌ها انجام می‌شود.';
+  return 'پیام تو ثبت شد. این نسخه پیش‌نمایش رابط کاربری است و به موتور هوشمند واقعی متصل نیست؛ در نسخهٔ نهایی همین گفت‌وگو به «دستیار هوشمند تشریفات» با حافظهٔ رویداد تو وصل می‌شود.';
+}
+function addMsg(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;$('#chat-msgs').appendChild(d);$('#chat-msgs').scrollTop=99999;return d}
+function sendMsg(){const v=$('#chat-text').value.trim();if(!v)return;addMsg(v,'user');$('#chat-text').value='';const t=addMsg('در حال نوشتن…','bot');setTimeout(()=>{t.textContent=botReply(v);$('#chat-msgs').scrollTop=99999},700)}
+
+/* رویداد من */
+function renderMini(){
+  const m=$('#event-mini');
+  if(ev&&ev.date){m.innerHTML='<div><div class="em-t">'+ev.type+' — '+faNum(ev.guests)+' مهمان</div><div class="em-s">'+jDate(new Date(ev.date))+'</div></div><span class="em-a">مدیریت رویداد</span>'}
+  else{m.innerHTML='<div><div class="em-t">هنوز رویدادی نساخته‌ای</div><div class="em-s">اولین رویدادت را بساز و همه‌چیز را یک‌جا مدیریت کن</div></div><span class="em-a">ساخت رویداد</span>'}
+}
+function renderEvent(){
+  const b=$('#event-body');
+  if(!ev){
+    b.innerHTML='<div class="empty"><div class="empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M8 3v5"/><path d="M16 3v5"/></svg></div><p>هنوز رویدادی نساخته‌ای</p><span>رویدادت را بساز تا چک‌لیست، بودجه و خدمات انتخاب‌شده را یک‌جا داشته باشی.</span><button class="cta" id="ev-create">ساخت رویداد جدید</button></div>';
+    $('#ev-create').onclick=()=>{ev={form:true,checks:{}};renderEvent()};
+    renderMini();return;
+  }
+  if(ev.form){
+    b.innerHTML='<div class="glass pad"><h3 class="box-title">ساخت رویداد</h3>'+
+      '<div class="field"><label>نوع مراسم</label><select id="ev-type"><option>عروسی</option><option>نامزدی</option><option>تولد</option><option>مراسم شرکتی</option><option>سایر</option></select></div>'+
+      '<div class="field"><label>تعداد مهمان‌ها</label><input id="ev-guests" type="number" min="10" max="2000" value="200"/></div>'+
+      '<div class="field"><label>تاریخ مراسم</label><input id="ev-date" type="date"/><div class="hint" id="ev-j"></div></div>'+
+      '<div class="field"><label>سطح بودجه</label><div class="radio-row" id="ev-level"><button class="chip active" data-l="eco">اقتصادی</button><button class="chip" data-l="std">استاندارد</button><button class="chip" data-l="lux">ویژه</button></div></div>'+
+      '<div class="row2"><button class="cta" id="ev-save">ذخیرهٔ رویداد</button><button class="ghost" id="ev-cancel">انصراف</button></div></div>';
+    let level='eco';
+    $('#ev-date').oninput=e=>{$('#ev-j').textContent=e.target.value?('تاریخ نمایشی: '+jDate(new Date(e.target.value))):''};
+    $('#ev-level').querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{level=ch.dataset.l;$('#ev-level').querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c===ch))});
+    $('#ev-cancel').onclick=()=>{ev=null;save('tf_event',null);renderEvent()};
+    $('#ev-save').onclick=()=>{
+      const g=parseInt($('#ev-guests').value,10),d=$('#ev-date').value;
+      if(!g||g<10){toast('تعداد مهمان‌ها را درست وارد کن');return}
+      if(!d){toast('تاریخ مراسم را انتخاب کن');return}
+      ev={type:$('#ev-type').value,guests:g,date:d,level:level,checks:{}};save('tf_event',ev);renderEvent();toast('رویداد ساخته شد')
+    };
+    renderMini();return;
+  }
+  const est=ev.guests*RATES[ev.level];
+  const done=CHECKS.filter((c,i)=>ev.checks[i]).length;
+  const pct=Math.round(done/CHECKS.length*100);
+  b.innerHTML='<div class="glass pad"><div class="ev-head"><h3>'+ev.type+'</h3><button class="ghost sm" id="ev-del">حذف رویداد</button></div>'+
+    '<div class="ev-meta"><span>'+jDate(new Date(ev.date))+'</span><span>'+faNum(ev.guests)+' مهمان</span><span>سطح: {L}</span></div>'.replace('{L}',{eco:'اقتصادی',std:'استاندارد',lux:'ویژه'}[ev.level])+ 
+    '<div class="budget"><span>برآورد اولیهٔ بودجه</span><strong>'+money(est)+'</strong><i>بر پایهٔ نرخ نمایشی '+money(RATES[ev.level])+' برای هر مهمان؛ در نسخهٔ نهایی این عدد فقط بر اساس استعلام واقعی فروشنده‌ها محاسبه می‌شود.</i></div>'+ 
+    '<div class="sec-pad"><h4>چک‌لیست آماده‌سازی — '+faNum(done)+' از '+faNum(CHECKS.length)+'</h4><div class="progress"><i style="width:'+pct+'%"></i></div>'+ 
+    CHECKS.map((c,i)=>'<label class="check"><input type="checkbox" data-i="'+i+'" '+(ev.checks[i]?'checked':'')+'/><span>'+c+'</span></label>').join('')+'</div></div>'+ 
+    '<div class="sec-title"><h3>خدمات انتخاب‌شده</h3></div><div id="short-box"></div>';
+  $('#ev-del').onclick=()=>{ev=null;save('tf_event',null);renderEvent();toast('رویداد حذف شد')};
+  b.querySelectorAll('.check input').forEach(cb=>cb.onchange=()=>{ev.checks[cb.dataset.i]=cb.checked;save('tf_event',ev);renderEvent()});
+  const sb=$('#short-box');
+  sb.innerHTML=shortlist.length?shortlist.map(n=>'<div class="lcard glass"><div><h4>'+n+'</h4><div class="meta">در فهرست استعلام رویداد تو</div></div><button class="mini-btn short-rm" data-n="'+n+'">حذف</button></div>').join(''):'<div class="empty small">از صفحهٔ جستجو، گزینه‌ها را با دکمهٔ «افزودن» به این فهرست اضافه کن.</div>';
+  renderMini();
+}
+
+/* پروفایل و تم */
+$('#set-city').value=load('tf_city','همه');
+$('#set-city').onchange=e=>{save('tf_city',e.target.value);state.cat='همه';state.q='';buildChips($('#home-chips'));buildChips($('#search-chips'));renderHome();renderResults();toast('شهر پیش‌فرض: '+e.target.value)};
+function applyTheme(t){document.documentElement.dataset.theme=t;save('tf_theme',t);document.querySelector('meta[name=theme-color]').setAttribute('content',t==='dark'?'#0B0B14':'#F6F5FF');$('#set-theme').textContent=t==='dark'?'تم روشن':'تم تیره'}
+applyTheme(load('tf_theme','dark'));
+$('#set-theme').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+
+/* نصب PWA */
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!sessionStorage.getItem('tf_ix'))$('#install').hidden=false});
+$('#install-ok').onclick=()=>{$('#install').hidden=true;if(deferred){deferred.prompt();deferred=null}};
+$('#install-x').onclick=()=>{$('#install').hidden=true;sessionStorage.setItem('tf_ix','1')};
+$('#set-install').onclick=()=>{if(deferred){deferred.prompt();deferred=null}else toast('از منوی مرورگر گزینهٔ Add to Home Screen را انتخاب کن')};
+
+/* اعلان نمایشی */
+$('#notif-btn').onclick=()=>toast('اعلان تازه‌ای نداری');
+
+/* جستجو */
+$('#home-go').onclick=()=>{state.q=$('#home-q').value.trim();$('#search-q').value=state.q;go('search');renderResults()};
+$('#home-q').addEventListener('keydown',e=>{if(e.key==='Enter')$('#home-go').click()});
+$('#search-q').oninput=e=>{state.q=e.target.value.trim();renderResults()};
+$('#search-sort').onchange=renderResults;
+
+/* چت */
+$('#chat-send').onclick=sendMsg;
+$('#chat-text').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg()});
+const QUICK=['برای عروسی ۲۰۰ نفر چطور برنامه بریزم؟','چطور بودجه را کنترل کنم؟','بهترین ترتیب رزرو خدمات چیست؟','فرق پکیج اقتصادی و ویژه چیست؟'];
+$('#chat-quick').innerHTML=QUICK.map(q=>'<button>'+q+'</button>').join('');
+$$('#chat-quick button').forEach(b=>b.onclick=()=>{$('#chat-text').value=b.textContent;sendMsg()});
+addMsg('سلام! من دستیار هوشمند تشریفات هستم. برای عروسی، نامزدی یا هر مراسم دیگری می‌توانم برنامه، بودجه و ترتیب رزرو خدمات را به تو کمک کنم.\n\nاین نسخه نمایشی است و به دادهٔ واقعی متصل نیست.','bot');
+
+/* راه‌اندازی */
+$('#today-date').textContent=jDate(new Date());
+buildChips($('#home-chips'));buildChips($('#search-chips'));
+renderHome();renderResults();renderMini();
+window.addEventListener('load',()=>{setTimeout(()=>$('#splash').classList.add('hide'),800);if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}});
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "تشریفات | TASHRIFAT",
+  "short_name": "تشریفات",
+  "description": "پلتفرم هوشمند مدیریت مراسم و رویدادها — بازار چندفروشندگی و دستیار هوشمند",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0B14",
+  "theme_color": "#0B0B14",
+  "categories": ["events", "shopping", "lifestyle"],
+  "icons": [
+    { "src": "icons/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/logo-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
